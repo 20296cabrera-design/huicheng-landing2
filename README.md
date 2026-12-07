@@ -1,30 +1,36 @@
-# HUICHENG V6.13 — Proyecto organizado para Visual Studio Code
+# HUICHENG V6.19 — Proyecto corporativo organizado
 
-**Abre el proyecto completo, no solo el archivo HTML ni el contenido dentro del ZIP.**
+Web multipágina de HUICHENG, preparada para abrir en Visual Studio Code y guardar en GitHub.
 
-## Inicio recomendado (Windows, VS Code)
+## Cómo abrirla
 
-1. Descarga y **extrae** el ZIP (clic derecho > Extraer todo).
-2. Abre Visual Studio Code > **Archivo > Abrir carpeta** > `HUICHENG_V6_3_LISTO_PARA_ABRIR`.
-3. Confirma que `index.html` esté al mismo nivel que `assets`, `css`, `js` y `pages`.
-4. Si tienes la extensión **Live Server**, haz clic derecho en `index.html` > **Open with Live Server**.
-5. Alternativa: si tienes Python, haz doble clic en `ABRIR_HUICHENG.bat` para iniciar un servidor local en el puerto 8000 (la ventana negra debe permanecer abierta mientras usas la página).
+1. Descomprime el ZIP completo.
+2. En Visual Studio Code, usa **Archivo > Abrir carpeta** y elige `HUICHENG_V6_19_PIE_DE_PAGINA_CORPORATIVO`.
+3. Comprueba que `index.html` esté junto a las carpetas `assets`, `css`, `js` y `pages`.
+4. Abre `index.html` con **Live Server** o con un servidor web local.
 
-**No muevas `index.html` a otra carpeta ni abras el HTML directamente dentro del ZIP:** el sitio usa archivos externos al HTML y necesita las rutas relativas.
+## Organización
 
-## Estructura limpia
+- `index.html`: inicio del sitio.
+- `pages/`: secciones secundarias (Nosotros, Soluciones, Marcas, Productos, Global, Contacto y Actualidad).
+- `css/`: estilos, incluido `hc619-footer.css` para el pie de página unificado.
+- `js/`: scripts e interacciones.
+- `assets/`: logos, imágenes y códigos QR de WeChat.
+- `.vscode/`: preferencias de edición de código.
 
-- `index.html`: página inicial.
-- `pages/`: páginas secundarias.
-- `css/`: estilos legibles.
-- `js/`: funciones y efectos.
-- `assets/`: imágenes locales, logos y recursos.
-- `.vscode/`: configuración para VS Code / Live Server.
+## Cambios en V6.19
 
-Las carpetas `documentacion/` y `respaldos/` no se incluyen, tal como solicitaste. No forman parte del sitio activo.
+- Pie de página corporativo uniforme en las ocho páginas.
+- Logo blanco integrado en fondo oscuro, sin rectángulo de fondo.
+- Correo y ubicación corporativa; número `+86 181 0251 3690` solo como acceso para preparar un SMS (sin botón de llamada o WhatsApp).
+- Enlaces funcionales a las secciones existentes.
+- Dos códigos QR de WeChat guardados localmente y visibles también en dispositivos móviles.
+- Diseño responsive y línea de separación roja.
 
-## Importante sobre las fotografías
+## Publicar o respaldar en GitHub
 
-Las imágenes de logos, marcas, portada y otras secciones están dentro de `assets/` y funcionan sin conexión a Internet cuando la estructura está completa. **Ocho fotos de “Productos destacados”** se enlazan a `huicheng-global.com` y dependen de ese servidor y de la conexión a Internet. Si el servidor las bloquea o las elimina, aparecerá el aviso “Imagen no disponible”. Esas fotografías no se reemplazaron por fotos inventadas.
+Conserva los archivos y carpetas en la misma estructura. Sube **el contenido** de la carpeta del proyecto, no el ZIP sin extraer ni otra carpeta adicional por encima de `index.html`.
 
-Este paquete incorpora un acceso local más sencillo, valida las rutas y adelanta la carga de los logos y la imagen principal; no rediseña otras secciones.
+## Aviso sobre imágenes y mensajes
+
+Las fotografías de **Productos destacados** se obtienen de `huicheng-global.com` y todavía dependen de su disponibilidad y de Internet. Las fotografías y QR locales están en `assets/`. El enlace de SMS abre la aplicación de mensajes del dispositivo cuando la tenga; no envía mensajes automáticamente. El formulario de contacto conserva el flujo anterior de preparación de correo para su confirmación.
