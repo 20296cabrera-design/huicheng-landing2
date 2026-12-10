@@ -1,0 +1,229 @@
+/* HUICHENG V6.28 — Hero de Inicio con fotografía local de contenedores.
+   Encadre corregido, transición suave y nombre HUICHENG visible.
+   No modifica tarjetas de productos ni navegación. */
+
+.hero.hc622-hero {
+  isolation: isolate;
+  background: #0b1115;
+  min-height: 680px;
+}
+
+.hero.hc622-hero > .hc622-hero-photo {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 76px);
+  object-fit: cover;
+  object-position: 54% center;
+  filter: saturate(.86) contrast(1.04);
+}
+
+/* Un degradado sobre la foto protege el contraste y deja visible el puerto. */
+.hero.hc622-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 76px;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(9, 14, 18, .98) 0%, rgba(9, 14, 18, .94) 29%, rgba(9, 14, 18, .76) 51%, rgba(9, 14, 18, .25) 86%, rgba(9, 14, 18, .19) 100%),
+    linear-gradient(0deg, rgba(9, 14, 18, .51), transparent 38%);
+  mask-image: none;
+  pointer-events: none;
+}
+
+.hero.hc622-hero::after {
+  content: none;
+}
+
+.hero.hc622-hero .hero-layout {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 640px;
+}
+
+.hero.hc622-hero .hero-copy {
+  max-width: 760px;
+  padding: 100px 0 125px;
+  z-index: 2;
+}
+
+.hero.hc622-hero .hero-copy h1 {
+  max-width: 750px;
+  font-size: clamp(46px, 5.15vw, 77px);
+  line-height: 1.045;
+  letter-spacing: -.067em;
+  text-wrap: balance;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, .25);
+}
+
+.hero.hc622-hero .hero-copy h1 em {
+  color: #f45469;
+}
+
+.hero.hc622-hero .hero-copy > p {
+  max-width: 570px;
+  color: #e0e5e6;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.72;
+  margin-top: 26px;
+}
+
+.hero.hc622-hero .hero-actions .btn {
+  min-height: 48px;
+  justify-content: center;
+}
+
+/* Contextualiza la fotografía y evita atribuir el puerto a HUICHENG. */
+.hero.hc622-hero .hc622-image-credit {
+  position: absolute;
+  z-index: 3;
+  bottom: 100px;
+  right: max(28px, calc((100vw - 1190px)/2));
+  max-width: 270px;
+  margin: 0;
+  color: rgba(255,255,255,.82);
+  font: 650 10px/1.6 Manrope, Arial, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-align: right;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+
+@media (max-width: 980px) {
+  .hero.hc622-hero .hero-layout {
+    min-height: 600px;
+  }
+
+  .hero.hc622-hero .hero-copy {
+    max-width: 660px;
+    padding: 90px 0 115px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero.hc622-hero {
+    min-height: 0;
+  }
+
+  .hero.hc622-hero > .hc622-hero-photo {
+    height: calc(100% - 84px);
+    object-position: 61% center;
+  }
+
+  .hero.hc622-hero::before {
+    bottom: 84px;
+    background:
+      linear-gradient(90deg, rgba(9, 14, 18, .94), rgba(9, 14, 18, .69)),
+      linear-gradient(0deg, rgba(9, 14, 18, .84), rgba(9, 14, 18, .10) 76%);
+  }
+
+  .hero.hc622-hero .hero-layout {
+    display: block;
+    min-height: 575px;
+  }
+
+  .hero.hc622-hero .hero-copy {
+    max-width: 100%;
+    padding: 76px 0 127px;
+  }
+
+  .hero.hc622-hero .hero-copy h1 {
+    font-size: clamp(37px, 9.2vw, 56px);
+    line-height: 1.07;
+    letter-spacing: -.058em;
+  }
+
+  .hero.hc622-hero .hero-copy > p {
+    font-size: 14px;
+    max-width: 440px;
+    margin: 23px 0 28px;
+  }
+
+  .hero.hc622-hero .hero-actions {
+    align-items: stretch;
+  }
+
+  .hero.hc622-hero .hero-actions .btn {
+    padding: 13px 15px;
+  }
+
+  .hero.hc622-hero .hc622-image-credit {
+    left: 18px;
+    right: 18px;
+    bottom: 99px;
+    max-width: none;
+    font-size: 9px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hc622-hero .hero-copy h1,
+  .hero.hc622-hero .hero-copy > p,
+  .hero.hc622-hero .hero-actions {
+    animation: none;
+  }
+}
+
+/* HUICHENG V6.28 — Portada sin corte vertical y con logotipo visible.
+   Corrección exclusivamente fotográfica; conservar texto y navegación. */
+@media (min-width: 901px) {
+  .hero.hc622-hero > .hc622-hero-photo {
+    left: 31%;
+    right: auto;
+    width: 86%;
+    height: calc(100% - 76px);
+    object-position: 50% 78%;
+    filter: brightness(1.18) contrast(1.04) saturate(1.06);
+    -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, .30) 12%,
+      rgba(0, 0, 0, .86) 29%,
+      black 45%);
+    mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, .30) 12%,
+      rgba(0, 0, 0, .86) 29%,
+      black 45%);
+  }
+
+  .hero.hc622-hero::before {
+    background:
+      linear-gradient(90deg,
+        rgba(9, 14, 18, .99) 0%,
+        rgba(9, 14, 18, .95) 16%,
+        rgba(9, 14, 18, .81) 30%,
+        rgba(9, 14, 18, .45) 42%,
+        rgba(9, 14, 18, .10) 68%,
+        rgba(9, 14, 18, .13) 100%),
+      linear-gradient(0deg, rgba(9, 14, 18, .28), transparent 36%);
+  }
+  .hero.hc622-hero .hero-copy {
+    max-width: 680px;
+  }
+}
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .hero.hc622-hero > .hc622-hero-photo {
+    left: 0;
+    width: 100%;
+    object-position: 55% 76%;
+    filter: brightness(1.12) contrast(1.03) saturate(1.05);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero.hc622-hero > .hc622-hero-photo {
+    left: 0;
+    width: 100%;
+    object-position: 60% 74%;
+    filter: brightness(1.10) contrast(1.03) saturate(1.04);
+  }
+
+  .hero.hc622-hero::before {
+    background:
+      linear-gradient(90deg, rgba(9, 14, 18, .93), rgba(9, 14, 18, .58)),
+      linear-gradient(0deg, rgba(9, 14, 18, .78), transparent 74%);
+  }
+}
