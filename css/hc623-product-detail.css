@@ -1,0 +1,164 @@
+/* HUICHENG V6.23 | Ficha de producto dentro del visor.
+   Solo se carga en Productos. Conserva fotografía, zoom y gestos del visor. */
+
+.hc52-dialog .hc52-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+}
+
+.hc52-dialog .hc623-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(286px, .75fr);
+  min-height: 0;
+}
+
+.hc52-dialog .hc623-dialog-body > .hc52-dialog-image {
+  height: min(59dvh, 535px);
+  min-height: min(380px, calc(100dvh - 170px));
+  width: 100%;
+  background: radial-gradient(ellipse at center, #303b3f 0%, #1b2529 57%, #11191c 100%);
+}
+
+.hc623-photo-label {
+  position: absolute;
+  top: 21px;
+  left: 22px;
+  z-index: 3;
+  font: 700 9px/1.2 Manrope, Arial, sans-serif;
+  letter-spacing: .14em;
+  color: #b9c3c4;
+  pointer-events: none;
+}
+
+.hc52-dialog .hc52-dialog-image #hc52-dialog-img {
+  padding: clamp(22px, 3.5vw, 43px);
+}
+
+.hc623-dialog-info {
+  min-width: 0;
+  background: linear-gradient(155deg, #182124, #121a1d);
+  border-left: 1px solid rgba(229,234,231,.12);
+  padding: clamp(22px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hc623-eyebrow {
+  font: 750 9px/1.5 Manrope, Arial, sans-serif;
+  letter-spacing: .15em;
+  color: #cf788a;
+  margin-bottom: 23px;
+}
+
+.hc623-category {
+  align-self: flex-start;
+  padding: 6px 11px;
+  border: 1px solid #5c343f;
+  color: #f4bdc7;
+  background: rgba(174,25,47,.11);
+  font: 700 10px/1.4 Manrope, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hc623-dialog-info h3 {
+  margin: 16px 0 12px;
+  font: 800 clamp(24px, 2.8vw, 35px)/1.14 'Hanken Grotesk', Manrope, Arial, sans-serif;
+  letter-spacing: -.035em;
+  color: #fff;
+}
+
+.hc623-dialog-info > p {
+  margin: 0 0 20px;
+  color: #c4cdcf;
+  font: 400 13px/1.8 Manrope, Arial, sans-serif;
+}
+
+.hc623-help {
+  border-top: 1px solid rgba(228,235,232,.16);
+  padding: 18px 0;
+  margin-top: auto;
+}
+
+.hc623-help strong {
+  display: block;
+  font: 800 10px/1.5 Manrope, Arial, sans-serif;
+  letter-spacing: .105em;
+  color: #e8ebea;
+}
+
+.hc623-help p {
+  margin: 9px 0 0;
+  color: #acb6b8;
+  font: 400 12px/1.7 Manrope, Arial, sans-serif;
+}
+
+.hc623-dialog-info a.hc623-consult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  gap: 12px;
+  background: #ae192f;
+  color: #fff;
+  padding: 14px 16px;
+  font: 800 10px/1.5 Manrope, Arial, sans-serif;
+  letter-spacing: .075em;
+  transition: background .2s;
+}
+
+.hc623-dialog-info a.hc623-consult:hover,
+.hc623-dialog-info a.hc623-consult:focus-visible { background: #cf2c49; }
+
+.hc623-dialog-info > small {
+  display: block;
+  margin-top: 12px;
+  color: #8c9b9e;
+  font: 400 10px/1.6 Manrope, Arial, sans-serif;
+}
+
+.hc52-dialog .hc52-dialog-footer { justify-content: space-between; }
+
+.hc623-footer-note {
+  color: #d7dee0;
+  letter-spacing: .12em;
+  font-size: 9px;
+}
+
+@media (max-width: 820px) {
+  .hc52-dialog .hc623-dialog-body { grid-template-columns: minmax(0,1fr); }
+
+  .hc52-dialog .hc623-dialog-body > .hc52-dialog-image {
+    height: min(42dvh, 330px);
+    min-height: min(195px, 31dvh);
+  }
+
+  .hc623-dialog-info {
+    border-left: none;
+    border-top: 1px solid rgba(229,234,231,.12);
+    padding: 20px;
+  }
+
+  .hc623-eyebrow { margin-bottom: 9px; }
+  .hc623-dialog-info h3 { margin: 10px 0 8px; font-size: 24px; }
+  .hc623-dialog-info > p { margin-bottom: 10px; font-size: 12px; }
+  .hc623-help { padding: 10px 0; }
+  .hc623-help p { margin: 6px 0 0; }
+  .hc623-photo-label { top: 12px; left: 14px; }
+  .hc52-dialog .hc52-dialog-footer { justify-content: center; }
+  .hc623-footer-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc623-dialog-info a.hc623-consult { transition: none; }
+}
+
+/* El pie original queda vacío en pantallas táctiles; evitar ese espacio. */
+@media (max-width: 820px) {
+  .hc52-dialog .hc52-dialog-footer {
+    display: none;
+  }
+}

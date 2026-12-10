@@ -202,3 +202,44 @@
     font-size: clamp(36px, 9.2vw, 49px);
   }
 }
+
+/* HUICHENG V6.27 | Fotografía XURI en operaciones y logística. */
+.hc68-operations-figure.hc627-team-figure {
+  height: clamp(270px, 26vw, 360px);
+  background: #1e292b;
+  isolation: isolate;
+}
+
+.hc68-operations-figure.hc627-team-figure > img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: block;
+  object-fit: cover;
+  object-position: 66% center;
+  filter: brightness(.98) contrast(1.03);
+}
+
+.hc68-operations-figure.hc627-team-figure::after {
+  inset: 62% 0 0;
+  background: linear-gradient(0deg, rgba(9, 15, 17, .81), transparent);
+}
+
+.hc68-operations-figure.hc627-team-figure figcaption {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+}
+
+@media (max-width: 900px) {
+  .hc68-operations-figure.hc627-team-figure {
+    height: clamp(265px, 44vw, 355px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hc68-operations-figure.hc627-team-figure {
+    height: 260px;
+  }
+  .hc68-operations-figure.hc627-team-figure > img {
+    object-position: 72% center;
+  }
+}

@@ -10,6 +10,19 @@
     const image = modal.querySelector('#hc52-dialog-img');
     const stage = modal.querySelector('.hc52-dialog-image');
     const label = modal.querySelector('#hc52-dialog-title');
+    const categoryLabel = modal.querySelector('#hc623-dialog-category');
+    const productName = modal.querySelector('#hc623-dialog-name');
+    const productDesc = modal.querySelector('#hc623-dialog-desc');
+    const summaries = {
+      'Amortiguadores': 'Piezas para el sistema de suspensión. Consulta aplicaciones y compatibilidad según tu motocicleta.',
+      'Bobinas de bujía': 'Componentes del sistema de encendido. Consulta la referencia adecuada para cada modelo.',
+      'Baterías': 'Opciones para el sistema eléctrico. Solicita información sobre dimensiones y compatibilidad.',
+      'Cabezotes': 'Componentes de motor. Confirma la referencia y el modelo compatible antes de solicitar.',
+      'Aros': 'Piezas utilizadas en el conjunto del motor. Consulta las medidas y referencias disponibles.',
+      'Válvulas': 'Componentes de motor. Solicita orientación sobre referencias y aplicaciones.',
+      'Cascos': 'Equipamiento para motociclistas. Consulta modelos, tallas y opciones disponibles.',
+      'Bobinas de campo': 'Componentes del sistema eléctrico. Confirma referencias y compatibilidad con tu motocicleta.'
+    };
     const error = modal.querySelector('#hc52-dialog-error');
     const consult = modal.querySelector('#hc52-dialog-consult');
     const close = modal.querySelector('#hc52-close');
@@ -41,7 +54,12 @@
         if (!product || !img.naturalWidth)
           return;
         lastTrigger = card;
-        label.textContent = product.dataset.hc52Name || 'Producto';
+        const currentName = product.dataset.hc52Name || 'Producto';
+        const kind = product.querySelector('.hc52-kind')?.textContent?.trim() || 'Repuestos y accesorios';
+        label.textContent = currentName;
+        if (categoryLabel) categoryLabel.textContent = kind;
+        if (productName) productName.textContent = currentName;
+        if (productDesc) productDesc.textContent = summaries[currentName] || 'Consulta las referencias y compatibilidad de este producto con nuestro equipo.';
         image.classList.remove('hc52-failed');
         image.hidden = false;
         error.hidden = true;

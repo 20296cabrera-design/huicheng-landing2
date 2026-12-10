@@ -80,7 +80,7 @@
       if (mapHeaderSide) mapHeaderSide.textContent = future ? 'VISUALIZACIÓN CONCEPTUAL' : 'CONEXIONES INTERNACIONALES';
       if (disclaimer) {
         disclaimer.textContent = future
-          ? 'VISIÓN FUTURA · Puntos y rutas ilustrativos. No representan operaciones actuales ni compromisos de expansión.'
+          ? 'EXPANSIÓN GLOBAL · Puntos y rutas ilustrativos. No representan operaciones actuales ni compromisos de expansión.'
           : 'Mercados vinculados con nuestra trayectoria internacional.';
       }
     }

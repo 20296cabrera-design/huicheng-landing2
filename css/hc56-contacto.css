@@ -528,3 +528,81 @@
 .hc65-location-card .hc56-contact-content > small {
   line-height: 1.5;
 }
+
+
+/* HUICHENG V6.18 — Contacto por mensajes y QR de WeChat.
+   Solo se aplica a la página Contacto. Conserva el resto del sitio. */
+.hc618-message-card {
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+.hc618-wechat {
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid #dfe2e1;
+  background: #ffffff;
+}
+
+.hc618-wechat-heading .eyebrow {
+  color: #ae192f;
+  font-weight: 800;
+}
+
+.hc618-wechat-heading p {
+  margin: 9px 0 16px;
+  color: #626a6e;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.hc618-wechat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hc618-wechat-item {
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #e3e5e4;
+  background: #f8f9f8;
+  text-align: center;
+}
+
+.hc618-wechat-item img {
+  display: block;
+  width: min(100%, 160px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  object-fit: contain;
+  image-rendering: auto;
+  background: #ffffff;
+}
+
+.hc618-wechat-item figcaption {
+  margin-top: 10px;
+  color: #343b3f;
+  font: 800 10px/1.45 Manrope, Arial, sans-serif;
+  letter-spacing: .05em;
+}
+
+@media (max-width: 480px) {
+  .hc618-wechat {
+    padding: 14px;
+  }
+
+  .hc618-wechat-grid {
+    gap: 8px;
+  }
+
+  .hc618-wechat-item {
+    padding: 7px;
+  }
+
+  .hc618-wechat-item figcaption {
+    font-size: 9px;
+  }
+}
